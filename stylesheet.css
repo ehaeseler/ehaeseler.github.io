@@ -1,4 +1,318 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #11141f;
+    color: #ffffff;
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
 header {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1c2133;
+    margin: 0;
+    min-height: 9vh;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+a {
+    color: #EF994E;
+}
+
+a:hover {
+    color: #ffd9b0;
+
+}
+
+#name {
+    margin: 0 0 0 10vw;
+    font-size: 2rem;
+    white-space: nowrap;
+}
+
+#links {
+    margin: 0 10vw 0 0;
+    font-size: 2rem;
+    white-space: nowrap;
+}
+
+#links a {
+    margin-left: 2rem;
+}
+
+#lastName {
+    color: #EF994E;
+    font-style: italic;
+}
+
+#homepage {
+    position: relative;
+    min-height: 91vh;
+    min-height: 91dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+#tsparticles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+#intro {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    padding: 0 1.5rem;
+    pointer-events: none;
+}
+
+#intro h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #EF994E;
+}
+
+#fullName {
+    margin: 0 0 1.25rem;
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-shadow:
+    0 0 0.4rem #EF994E,
+    0 0 1rem #EF994E,
+    0 0 2rem rgba(239, 153, 78, 0.7),
+    0 0 4rem rgba(239, 153, 78, 0.5);
     
+}
+
+#fullName .accent {
+    color: #ffd9b0;
+    font-style: italic;
+}
+
+#intro p {
+    margin: 0 auto;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    color: #aab0c4;
+}
+
+#projects {
+    min-height: 100vh;
+    padding: 4rem 2rem;
+}
+
+@media (max-width: 900px) {
+    #name {
+        font-size: 1.75rem;
+    }
+
+    #fullName {
+        font-size: 4rem;
+    }
+
+    #intro p {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    #name {
+        margin-left: 1.25rem;
+        font-size: 1.4rem;
+    }
+
+    #intro {
+        padding: 0 1.25rem;
+    }
+
+    #intro h3 {
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+    }
+
+    #fullName {
+        font-size: 2.75rem;
+    }
+
+    #fullName .accent {
+        display: block;
+    }
+
+    #intro p {
+        font-size: 1rem;
+    }
+
+    #projects {
+        padding: 3rem 1.25rem;
+    }
+}
+
+@media (max-height: 500px) {
+    header {
+        min-height: 3rem;
+    }
+
+    #name {
+        font-size: 1.4rem;
+    }
+
+    #intro h3 {
+        margin-bottom: 0.4rem;
+        font-size: 0.8rem;
+    }
+
+    #fullName {
+        margin-bottom: 0.6rem;
+        font-size: 2.75rem;
+    }
+
+    #intro p {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+}
+
+#resumeBtn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #EF994E;
+    border-radius: 0.5rem;
+    color: #EF994E;
+    text-decoration: none;
+    font-weight: 500;
+    pointer-events: auto;
+}
+
+#resumeBtn:hover {
+    background-color: #EF994E;
+    color: #11141f;
+}
+
+#about {
+    padding: 5rem 2rem;
+    background-color: #151927;
+}
+
+#aboutMe {
+    margin: 0 0 2rem;
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+#aboutMe::after {
+    content: "";
+    display: block;
+    width: 10rem;
+    height: 0.2rem;
+    margin: 0.75rem auto 0;
+    background-color: #EF994E;
+    border-radius: 0.2rem;
+}
+
+#aboutInfoDiv {
+    max-width: 42rem;
+    margin: 0 auto;
+}
+
+.aboutInfo {
+    margin: 0 0 1.5rem;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    text-align: center;
+}
+
+#skillsInfoDiv {
+    max-width: 42rem;
+    margin: 0 auto;
+}
+
+.skillsInfo {
+    margin: 0 0 1.5rem;
+    font-size: 1.15rem;
+    line-height: 1.8;
+}
+
+#skills {
+    padding: 5rem 2rem;
+    
+}
+
+.skillsTitle {
+    margin: 0 0 3rem;
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.skillsTitle::after {
+    content: "";
+    display: block;
+    width: 4rem;
+    height: 0.2rem;
+    margin: 0.75rem auto 0;
+    background-color: #EF994E;
+    border-radius: 0.2rem;
+}
+
+#skillsTable {
+    display: flex;
+    gap: 1.5rem;
+    max-width: 70rem;
+    margin: 0 auto;
+}
+
+.skillTableSection {
+    flex: 1;
+    padding: 1.75rem;
+    background-color: #1c2133;
+    border: 1px solid #2a3149;
+    border-top: 3px solid #EF994E;
+    border-radius: 0.75rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.skillTableSection:hover {
+    transform: translateY(-0.4rem);
+    box-shadow: 0 0 1.5rem rgba(239, 153, 78, 0.25);
+}
+
+.skillTableSection h3 {
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #EF994E;
+}
+
+.individualSkills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.individualSkills li {
+    padding: 0.4rem 0.9rem;
 }

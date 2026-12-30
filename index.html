@@ -2,48 +2,141 @@
 <html>
     <head>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <script src="homepage.js" defer></script>
         <link rel="stylesheet" href="stylesheet.css">
     </head>
     <body>
         <header>
-            <span id="name">
-                <h1 id="firstName">Erik</h1>
-                <h1 id="lastName">Haeseler</h1>
-            </span>
+            <h1 id="name">
+                <span id="firstName">Erik</span>
+                <span id="lastName">Haeseler</span>
+            </h1>
             <span id="links">
-
+                <a href="#">Home</a>
+                <a href="#about">About</a>
             </span>
         </header>
         <div id="homepage">
-
+            <div id="tsparticles"></div>
+            <div id="intro">
+                <h3>Hello, I'm</h3>
+                <h1 id="fullName">Erik <span class="accent">Haeseler</span></h1>
+                <p>Turning ideas into working software, one project at a time</p>
+                <a id="resumeBtn" href="assets/Erik_Haeseler_Resume.pdf" download>Download Resume</a>
+            </div>
         </div>
+        <div id="about">
+            <h1 id="aboutMe">About Me</h1>
+            <div id="aboutInfoDiv">
+                <p class="aboutInfo">I'm a third-year Software Engineering student at the Rochester Institute of Technology with a passion for coding, learning, and problem-solving.</p>
+                <p class="aboutInfo">I enjoy building projects that challenge me to think creatively and expand my understanding of software development. Whether I’m working with familiar technologies or exploring something new, I enjoy the process of turning ideas into real-world products and broadening my programming skills.</p>
+                <p class="aboutInfo">I am looking for opportunities to take on challenges, collaborate with others, and grow as a software engineer.</p>
+            </div>
+        </div>
+        <div id="skills">
+            <h1 class="skillsTitle">Skills</h1>
+            <div id="skillsTable">
+                <div class="skillTableSection">
+                    <h3>Programming Languages</h3>
+                    <ul class="individualSkills">
+                        <li>Java</li>
+                        <li>Python</li>
+                        <li>C</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                <div class="skillTableSection">
+                    <h3>Frameworks &amp; Libraries</h3>
+                    <ul class="individualSkills">
+                        <li>React</li>
+                        <li>React Bootstrap</li>
+                        <li>FastAPI</li>
+                    </ul>
+                </div>
+                <div class="skillTableSection">
+                    <h3>Web &amp; Tools</h3>
+                    <ul class="individualSkills">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>SQL</li>
+                        <li>PostgreSQL</li>
+                        <li>REST APIs</li>
+                        <li>Git</li>
+                        <li>Docker</li>
+                        <li>JUnit</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="projects">
+            <a href="goalTracker/">
+                <button>Goal Display</button>
+            </a>
+            <a href="calorieTracker/">
+                <button>Calorie Tracker</button>
+            </a>
+        </div>
+        <footer>
+            <p>&copy; 2026 Erik Haeseler. All rights reserved.</p>
+        </footer>
 
-        <div id="tsparticles"></div>
+
+
+
 
         <script src="https://cdn.jsdelivr.net/npm/@tsparticles/engine@4/tsparticles.engine.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@4/tsparticles.slim.bundle.min.js"></script>
         <script>
-        (async () => {
+          const isMobile = window.matchMedia("(max-width: 600px)").matches;
+          (async () => {
             await loadSlim(tsParticles);
-
+    
             await tsParticles.load({
-            id: "tsparticles",
-            options: {/* ... */},
+              id: "tsparticles",
+              options: {
+                fpsLimit: 120,
+                fullScreen: {
+                    enable: false,
+                },
+                particles: {
+                  number: { value: isMobile ? 70 : 150 },
+                  paint: [
+                    {
+                      fill: { color: { value: "#EF994E" }, enable: true },
+                    }
+                  ],
+                  shape: { type: "circle" },
+                  opacity: {
+                    value: { min: 0.3, max: 0.8 },
+                  },
+                  size: {
+                    value: { min: 2, max: 6 },
+                  },
+                  move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    outModes: { default: "bounce" },
+                  },
+                },
+                interactivity: {
+                    events: {
+                        onHover: { enable: true, mode: "grab" },
+                        onClick: { enable: true, mode: "push" },
+                    },
+                    modes: {
+                        grab: { distance: 180, links: { opacity: 0.8 } },
+                        push: { quantity: 4 },
+                    },
+                },
+
+                background: { color: "#11141f" },
+              },
             });
-        })();
+          })();
         </script>
-
-
-
-
-
-
-        <a href="goalTracker/">
-            <button>Goal Display</button>
-        </a>
-        <a href="calorieTracker/">
-            <button>Calorie Tracker</button>
-        </a>
     </body>
 </html>
